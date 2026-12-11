@@ -1,0 +1,176 @@
+{
+  "info": {
+    "name": "MediCode API Collection",
+    "description": "Postman collection for testing the MediCode full-stack medical coding workflow application.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "1. Authentication & System Setup",
+      "item": [
+        {
+          "name": "Check Admin Status",
+          "request": {
+            "method": "GET",
+            "url": "http://localhost:8080/api/auth/check-admin"
+          }
+        },
+        {
+          "name": "Register Doctor",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"doctor.postman@hospital.org\",\n  \"password\": \"DocPass123\",\n  \"name\": \"Dr. Gregory House, MD\",\n  \"role\": \"DOCTOR\",\n  \"department\": \"Diagnostic Medicine\",\n  \"organization\": \"Princeton Plainsboro\"\n}"
+            },
+            "url": "http://localhost:8080/api/auth/register"
+          }
+        },
+        {
+          "name": "Register Staff",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"staff.postman@hospital.org\",\n  \"password\": \"StaffPass123\",\n  \"name\": \"Lisa Cuddy\",\n  \"role\": \"STAFF\",\n  \"department\": \"Clinical Administration\",\n  \"organization\": \"Princeton Plainsboro\"\n}"
+            },
+            "url": "http://localhost:8080/api/auth/register"
+          }
+        },
+        {
+          "name": "Register Coder",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"coder.postman@hospital.org\",\n  \"password\": \"CoderPass123\",\n  \"name\": \"Allison Cameron, CCS\",\n  \"role\": \"CODER\",\n  \"department\": \"Health Information Management\",\n  \"organization\": \"Princeton Plainsboro\"\n}"
+            },
+            "url": "http://localhost:8080/api/auth/register"
+          }
+        },
+        {
+          "name": "Register Supervisor",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"supervisor.postman@hospital.org\",\n  \"password\": \"SupPass123\",\n  \"name\": \"James Wilson, RHIA\",\n  \"role\": \"SUPERVISOR\",\n  \"department\": \"Coding Compliance\",\n  \"organization\": \"Princeton Plainsboro\"\n}"
+            },
+            "url": "http://localhost:8080/api/auth/register"
+          }
+        },
+        {
+          "name": "Login",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"coder.postman@hospital.org\",\n  \"password\": \"CoderPass123\"\n}"
+            },
+            "url": "http://localhost:8080/api/auth/login"
+          }
+        }
+      ]
+    },
+    {
+      "name": "2. Clinical Reports",
+      "item": [
+        {
+          "name": "Get Report Templates",
+          "request": {
+            "method": "GET",
+            "url": "http://localhost:8080/api/reports/templates"
+          }
+        },
+        {
+          "name": "Create Clinical Report",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"patientId\": \"PAT-10001\",\n  \"encounterId\": \"ENC-20001\",\n  \"doctorId\": \"DOC-42259001\",\n  \"uploaderId\": \"DOC-42259001\",\n  \"reportType\": \"OUTPATIENT_CONSULTATION\",\n  \"title\": \"Postman Test Consultation\",\n  \"content\": \"Assessment: 1. Essential primary hypertension on ACE inhibitor. 2. Non-specific cough.\",\n  \"requiresCoding\": true,\n  \"submitForCoding\": true,\n  \"userRole\": \"DOCTOR\"\n}"
+            },
+            "url": "http://localhost:8080/api/reports"
+          }
+        },
+        {
+          "name": "Get All Reports",
+          "request": {
+            "method": "GET",
+            "url": "http://localhost:8080/api/reports"
+          }
+        }
+      ]
+    },
+    {
+      "name": "3. Coder Workspace & ICD Assignment",
+      "item": [
+        {
+          "name": "Get Coding Queue",
+          "request": {
+            "method": "GET",
+            "url": "http://localhost:8080/api/coder/queue"
+          }
+        },
+        {
+          "name": "Search ICD-10 Catalogue",
+          "request": {
+            "method": "GET",
+            "url": "http://localhost:8080/api/coder/icd-search?query=hyper"
+          }
+        },
+        {
+          "name": "Validate Coding Compliance",
+          "request": {
+            "method": "GET",
+            "url": "http://localhost:8080/api/coder/validate/RPT-51982015"
+          }
+        }
+      ]
+    },
+    {
+      "name": "4. Doctor-Coder Clarification",
+      "item": [
+        {
+          "name": "Get Queries for Report",
+          "request": {
+            "method": "GET",
+            "url": "http://localhost:8080/api/queries/report/RPT-51982015"
+          }
+        }
+      ]
+    },
+    {
+      "name": "5. Quality Review & Handoff",
+      "item": [
+        {
+          "name": "Get Supervisor Review Queue",
+          "request": {
+            "method": "GET",
+            "url": "http://localhost:8080/api/reviews/queue"
+          }
+        },
+        {
+          "name": "Get Next-Stage Handoff Registry",
+          "request": {
+            "method": "GET",
+            "url": "http://localhost:8080/api/handoff/list"
+          }
+        },
+        {
+          "name": "Get Full System Audit Trail",
+          "request": {
+            "method": "GET",
+            "url": "http://localhost:8080/api/audit/all"
+          }
+        }
+      ]
+    }
+  ]
+}

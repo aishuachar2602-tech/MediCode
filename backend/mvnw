@@ -1,0 +1,8 @@
+#!/bin/sh
+# MediCode Maven Wrapper for Linux/macOS
+if command -v mvn >/dev/null 2>&1; then
+    exec mvn "$@"
+else
+    echo "[ERROR] Maven is not installed or not in PATH. Please install Maven ('sudo apt install maven' or 'brew install maven')." >&2
+    exit 1
+fi
